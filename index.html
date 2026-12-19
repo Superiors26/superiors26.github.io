@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superiors 26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, energetic study hub for med students — confident, never cluttered
+   IDEA: a heart monitor at night: black screen, cyan trace, pulses of colour
+   PICTURE: two doctors in scrubs waving beside the glowing logo, stethoscopes raining
+   COLOUR+TYPE: pure black, logo cyan lead, hot pink support, lime accent; Outfit + Roboto Slab
+   LAYOUT: stage hero → about → partners → logo history; files = year bands of cards */
+:root{color-scheme:dark;--bg:#000;--panel:#0b1218;--panel2:#101b24;--line:rgba(31,214,255,.16);--ink:#eaf7fc;--mut:#8ea6b4;--cy:#1fd6ff;--pk:#ff5fa2;--lm:#c8ff4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Outfit,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--cy);color:#001018;border-color:var(--cy);box-shadow:0 0 28px rgba(31,214,255,.45)}
+:focus-visible{outline:3px solid var(--lm);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;margin-inline-end:auto}
+.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--cy)}
+.nav{display:flex;gap:4px}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;min-height:44px;display:flex;align-items:center}
+.nav a.on{color:#001018;background:var(--cy)}
+@media(max-width:380px){.nav a{padding:10px 10px;font-size:15px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img src="img/logo-sm.jpg" alt="">Superiors 26</a>
+  <nav class="nav"><a href="#home" data-v="home">Home</a><a href="#files" data-v="files">Files</a><a href="#contact" data-v="contact">Contact</a><a href="#feedback" data-v="feedback">Feedback</a></nav>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="steth" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M14 6v16a14 14 0 0 0 28 0V6"/><path d="M28 36v8a12 12 0 0 0 24 0v-6"/></g><circle cx="52" cy="32" r="7" fill="currentColor"/><circle cx="14" cy="6" r="3.5" fill="currentColor"/><circle cx="42" cy="6" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 64 64"><path fill="currentColor" d="M32 56 8 32a13 13 0 0 1 24-17 13 13 0 0 1 24 17z"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6zM8.6 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.6 6.9-.3 3.3z"/></symbol>
+</svg>
+<div id="rain" aria-hidden="true"></div>
+
+<main id="view-home" class="view">
+<style>
+#rain{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+#rain svg{position:absolute;top:-60px;animation:fall linear forwards;filter:drop-shadow(0 0 6px currentColor)}
+@keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(var(--r));opacity:.15}}
+.hero{position:relative;background:linear-gradient(#0b1f24,#08171b 70%,#000);overflow:hidden;padding-bottom:clamp(36px,5vw,64px)}
+.artwrap{overflow:hidden;max-width:1240px;margin:0 auto}
+.art{position:relative;width:max(100%,540px);margin-left:50%;transform:translateX(-50%);aspect-ratio:1199/745}
+.art>img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,#08171b);pointer-events:none}
+.art{container-type:inline-size}
+.say{position:absolute;left:24.2%;top:2.6%;transform:translateX(-50%);z-index:2;background:#fbfaf6;color:#151515;font-weight:800;font-size:2.35cqw;line-height:1;white-space:nowrap;padding:1.9cqw 2.1cqw;min-width:9.6cqw;min-height:6.2cqw;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:999px;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.25)}
+.say::after{content:"";position:absolute;left:max(22%,calc(52% - var(--sh,0px)));bottom:-1.35cqw;border-left:.9cqw solid transparent;border-right:.55cqw solid transparent;border-top:1.6cqw solid #fbfaf6;transform:translateX(-50%)}
+.ecg{position:absolute;left:42.95%;width:19.2%;top:51%;height:18.1%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.intro{position:relative;z-index:2;margin-top:clamp(-70px,-5vw,-10px)}
+.intro{text-align:center;max-width:760px;margin:0 auto;padding:0 16px}
+.intro h1{font-size:clamp(34px,6vw,58px);font-weight:800}
+.intro h1 span{display:block;font-size:.42em;font-weight:600;color:var(--cy);margin-bottom:10px;letter-spacing:.02em}
+.intro p{color:var(--mut);font-size:17px;margin:16px auto 24px;max-width:56ch}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<section class="hero">
+  <div class="artwrap"><div class="art">
+    <img src="img/hero-art.jpg" alt="Watercolour illustration of a doctor and a nurse in a clinic in front of the Superiors logo; the doctor greets you">
+    <div class="say" id="say" aria-live="polite">Hi!</div>
+    
+    <canvas class="ecg" id="ecg" aria-hidden="true"></canvas>
+  </div></div>
+  <div class="intro">
+    <h1><span>Superiors 26 · Ibn Sina College · MBBS</span>Hand by hand we strive.</h1>
+    <p>Welcome to the home of the Superiors 26 channel. Summaries, workbooks and past exams for every module we've studied, sorted by year so you can grab what you need and get back to studying.</p>
+    <div class="cta"><a class="btn pri" href="#files">Browse the files</a><a class="btn" href="https://t.me/Superiors26" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#tg"/></svg>Join on Telegram</a></div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--panel)}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px}
+.tile h3{font-size:22px;margin-bottom:8px}.tile p{margin:0;color:var(--mut)}
+.tile b{color:var(--ink)}
+.tile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;color:#001018}
+</style>
+<section class="band about"><div class="wrap">
+  <div class="tile"><div class="ic" style="background:var(--cy)"><svg width="26" height="26"><use href="#steth"/></svg></div><h3>Who we are</h3><p>A student-run channel for the <b>#26 MBBS batch at Ibn Sina College</b>, sharing study material since 2021. We started as "#26 – study" and grew into Superiors.</p></div>
+  <div class="tile"><div class="ic" style="background:var(--pk)"><svg width="24" height="24"><use href="#dl"/></svg></div><h3>What you'll find</h3><p>Partner summaries, our own workbook answers and Google Form files, and the <b>past quizzes and finals</b> that matter most before an exam.</p></div>
+  <div class="tile"><div class="ic" style="background:var(--lm)"><svg width="24" height="24"><use href="#heart"/></svg></div><h3>A small note</h3><p>We're students too, so we can make mistakes. Please double-check answers; how you use them is your responsibility. And remember us in your prayers.</p></div>
+</div></section>
+
+<style>
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.sec-h p{margin:0;color:var(--mut);max-width:46ch}
+.sec-h.ctr{flex-direction:column;align-items:center;text-align:center;gap:8px}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.pt{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 12px;transition:transform .2s,border-color .2s}
+.pt:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--cy)}
+.pt img{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #000,0 0 0 5px var(--c,var(--cy))}
+.pt b{font-size:17px}.pt small{color:var(--mut);font-size:14px;line-height:1.35}
+</style>
+<section class="band"><div class="wrap">
+  <div class="sec-h ctr"><h2>Our partners</h2><p>Channels we team up with. Tap a logo to open their Telegram.</p></div>
+  <div class="partners" id="partners"></div>
+</div></section>
+
+<style>
+.hist{background:#000;border-top:1px solid var(--line)}
+.steps{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,36px);flex-wrap:wrap}
+.step{text-align:center}
+.step img{width:clamp(120px,22vw,220px);aspect-ratio:1;object-fit:contain;display:block;background:#000}
+.step span{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.step.now span{color:var(--cy);font-weight:600}
+.arrow{width:46px;height:24px;color:var(--mut);flex:none}
+@media(max-width:600px){.arrow{transform:rotate(90deg)}.steps{flex-direction:column}}
+.hist q{display:block;text-align:center;font-size:clamp(13px,4.1vw,20px);white-space:nowrap;margin-top:26px;color:var(--ink)}
+</style>
+<section class="band hist"><div class="wrap">
+  <div class="steps">
+    <div class="step"><img src="img/hist-1.jpg" alt="#26 – study logo"><span>#26 – study</span></div>
+    <svg class="arrow" viewBox="0 0 46 24"><path d="M2 12h38m-10-9 10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/></svg>
+    <div class="step"><img src="img/hist-2.jpg" alt="Superiors ISNC #26 mascot logo"><span>Superiors · ISNC #26</span></div>
+    <svg class="arrow" viewBox="0 0 46 24"><path d="M2 12h38m-10-9 10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/></svg>
+    <div class="step now"><img src="img/hist-3.jpg" alt="Superiors since 2021 logo"><span>Superiors · today</span></div>
+  </div>
+  <q>Our changes in past names and logos</q>
+</div></section>
+</main>
+
+<main id="view-files" class="view" hidden>
+<style>
+.fhead{background:radial-gradient(70% 90% at 80% 0%,rgba(255,95,162,.18),transparent 60%),radial-gradient(60% 80% at 0% 0%,rgba(31,214,255,.16),transparent 60%)}
+.fhead h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.fhead p{color:var(--mut);margin:10px 0 18px;max-width:58ch}
+.search{width:100%;max-width:520px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Outfit,system-ui,sans-serif;padding:0 20px}
+.yr{margin-top:34px}
+.yr h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.yr h2 i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);font-style:normal}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:20px;border-radius:22px;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 40px -12px var(--c)}
+.card .sem{align-self:flex-start;font-size:12px;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.card .em{font-size:44px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 55%,transparent));transition:transform .25s}
+.card:hover .em{transform:scale(1.15) rotate(-6deg)}
+.card b{font-size:20px;line-height:1.2}
+.card small{color:var(--mut);font-size:14px;line-height:1.35}
+.card .n{margin-top:auto;font-size:13px;color:var(--c);font-weight:600}
+.card.soon .n{color:var(--mut)}
+.res{margin-top:22px;display:grid;gap:8px}
+</style>
+<section class="band fhead"><div class="wrap">
+  <h1>Files</h1>
+  <p>Every module we've studied, by year and semester. Tap a card to see its summaries, files and past exams.</p>
+  <input class="search" id="q" type="search" placeholder="Search a module or file, e.g. CVS final" aria-label="Search files">
+  <div class="res" id="res"></div>
+  <div id="years"></div>
+</div></section>
+</main>
+
+<main id="view-mod" class="view" hidden>
+<style>
+.mhead{background:radial-gradient(80% 120% at 100% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%)}
+.back{color:var(--mut);text-decoration:none;font-weight:600;display:inline-flex;min-height:44px;align-items:center}
+.mhead h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin-top:6px}
+.chip{display:inline-block;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--c);color:var(--c);margin-top:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 4px}
+.tabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Outfit,system-ui,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#001018}
+.secs{display:grid;gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.5vw,26px)}
+.box h2{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.sh img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--c)}
+.sh .link{min-height:32px;font-size:15px}
+.vid{aspect-ratio:16/9;max-width:720px;border-radius:18px;background:#000;border:1px solid var(--line);display:grid;place-items:center;align-content:center;gap:8px;color:var(--mut);margin:6px 0 14px}
+.vid video{width:100%;height:100%;border-radius:18px;display:block}
+.box h2 .snote{font-size:14px;font-weight:700;color:#ffd24d;background:rgba(255,210,77,.1);border:1px solid rgba(255,210,77,.45);border-radius:10px;padding:3px 10px;line-height:1.4}
+.box h2 em{font-style:normal;font-size:13px;color:var(--mut);font-weight:500;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.box .sub{color:var(--mut);margin:4px 0 12px;font-size:15px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.row:first-of-type{border-top:0}
+.row span{flex:1;font-weight:500}
+.row .yr{font-style:normal;font-size:12px;font-weight:600;margin-inline-start:10px;padding:2px 8px;border-radius:999px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.dlb.busy{opacity:.6;pointer-events:none}
+.dlb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--c);color:#001018;font-weight:600;font-size:14px;text-decoration:none;flex:none}
+.warn{color:#ff3b3b;font-weight:900;font-size:clamp(26px,7vw,46px);line-height:1.15;text-align:center;padding:22px 16px;margin-bottom:18px;border:2px solid #ff3b3b;border-radius:20px;background:rgba(255,40,40,.08);text-shadow:0 0 18px rgba(255,59,59,.45)}
+.empty{display:flex;align-items:center;gap:12px;color:var(--mut);padding:14px;border:1px dashed var(--line);border-radius:16px}
+.empty svg{color:var(--c);flex:none}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-weight:600;text-decoration:none;min-height:40px}
+</style>
+<section class="band mhead" id="mhead"></section>
+<section class="band" style="padding-top:0"><div class="wrap secs" id="msecs"></div></section>
+</main>
+
+<main id="view-feedback" class="view" hidden>
+<style>
+.fb{max-width:640px;margin:28px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,36px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fb .ic{font-size:46px;line-height:1}
+.fb h2{font-size:clamp(22px,5vw,28px)}
+.fb p{margin:0;color:var(--mut);max-width:46ch}
+.fb .ar{direction:rtl;font-size:17px;color:var(--ink,#fff)}
+.fb .anon{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(200,255,77,.45);background:rgba(200,255,77,.08);color:#c8ff4d;font-weight:700;font-size:14px}
+.fb .btn{margin-top:6px}
+</style>
+<section class="band fhead"><div class="wrap">
+  <h1>Feedback</h1>
+  <div class="fb">
+    <div class="ic" aria-hidden="true">💬</div>
+    <h2>Help us make this place better</h2>
+    <p>Tell us anything: a missing file, an idea, or something that could be better. We read every message.</p>
+    <p class="ar">رأيك يهمنا! قولنا أي شي يخلي الموقع أحلى وأفيد لنا كلنا، ملف ناقص أو فكرة أو ملاحظة.</p>
+    <span class="anon">🔒 100% anonymous · مجهول تمامًا</span>
+    <a class="btn pri" href="https://forms.gle/8BTF9Qc9HweuWAr96" target="_blank" rel="noopener">Send feedback · أرسل رأيك</a>
+    <p style="font-size:13px">No sign-in needed. You can send as many times as you like.<br><span dir="rtl">ما يحتاج تسجيل دخول، وتقدر ترسل أكثر من مرة.</span></p>
+  </div>
+</div></section>
+</main>
+<main id="view-contact" class="view" hidden>
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.ct{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.ct img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.ct h3{font-size:21px}.ct p{margin:0;color:var(--mut)}
+.ct code{color:var(--cy);font:500 15px Outfit,system-ui,sans-serif}
+.ct .btn{margin-top:auto;align-self:flex-start}
+</style>
+<section class="band fhead"><div class="wrap">
+  <h1>Contact us</h1>
+  <p style="color:var(--mut);max-width:56ch;margin-top:10px">Questions, missing files or a mistake you spotted? Message us on Telegram and we'll reply as soon as we can.</p>
+  <div class="cgrid">
+    <div class="ct"><img src="img/logo-sm.jpg" alt=""><h3>Superiors 26 support</h3><p>Our Telegram bot for questions and help.</p><code>@Superiors26_bot</code><a class="btn pri" href="https://t.me/Superiors26_bot" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#tg"/></svg>Open chat</a></div>
+    <div class="ct"><img src="img/logo-sm.jpg" alt=""><h3>Official channel</h3><p>All files and announcements, first.</p><code>t.me/Superiors26</code><a class="btn" href="https://t.me/Superiors26" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#tg"/></svg>Join channel</a></div>
+    <div class="ct"><img src="img/p-hz.jpg" alt=""><h3>HZ_study</h3><p>Contact HZ_study about their summaries.</p><code>@HzStudyBot</code><a class="btn" href="https://t.me/HzStudyBot" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#tg"/></svg>Open chat</a></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© Superiors 26 · Since 2021 · Hand by hand we strive.</span><span></span></div></footer>
+
+<script>
+{
+const U='https://30e268e8-5f08-4a7d-924c-65a5ec2a2ee4.filesusr.com/ugd/8618d4_';
+const L=a=>a.map(([n,h])=>({n,u:U+h+'.pdf'}));
+const T=a=>a.map(([n,id])=>({n,u:'https://t.me/Superiors26/'+id,tg:1}));
+const F=(dir,a)=>a.map(([n,f,y])=>({n,u:'files/'+dir+'/'+f,y,own:1}));
+const HZ='https://t.me/HzStudy', DGU='https://t.me/+E7VpjAGUjfA5YjNk', SUP='https://t.me/Superiors26';
+const SRC={hz:['img/p-hz.jpg',HZ,'Open HZ_study channel'],sup:['img/logo-sm.jpg',SUP,'Open Superiors 26 channel'],dgu:['img/p-dgu.png',DGU,"Open Don't Give Up channel"],gs:['img/p-gs.jpg','https://t.me/+R1HMwHyS0IA1ZWE8','Open Ghaidaa Summary channel']};
+const shead=(t,k,extra='')=>{const [img,u,l]=SRC[k];return `<div class="sh"><img src="${img}" alt=""><div><h2>${t}${extra}</h2><a class="link" href="${u}" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#tg"/></svg>${l}</a></div></div>`};
+const LL=v=>v&&v.length&&v[0].n?v:L(v||[]);
+const S=(o={})=>({gs:o.gs||null,hz:o.hz===null?null:LL(o.hz),sup:o.sup===null?null:LL(o.sup),exam:o.exam===null?null:LL(o.exam),short:o.short?LL(o.short):null,shortNote:o.shortNote||null,check:o.check||null,checkNote:o.checkNote||null,video:!!o.video,custom:o.custom||null});
+const mods=[
+ {id:'basic',em:'📚',g:0,name:'Basic Subject',ab:'BS',c:'#1fd6ff',sub:'Anatomy · Fundamentals · Pharmacology · Pathology',subs:[{n:'Basic Subject',d:S({custom:[
+  ['Summaries',L([['Intro to Anatomy','3683c9093e134bb0a78cfef961ec618e'],['Kidney Anatomy','267326c12f3a4060a61a2cbed6b5f846'],['Posterior Abdominal Wall','091fb576602e473797cce55712e91bcc'],['Intro to Pharmacology','f71df2c80a51429586fc94fa8781fc45'],['Intro to Pathology','77296707fd3e43029a3c43d5eece3e48'],['Intro to Immunology','f386633b6a3b4c63a5dd065caa4d7cb3'],['Intro to Viruses','7c8e8878e26042e2a743c335dd5df802'],['Types of Vaccines','87ab0684434642c58c56b8e71e020809']])],
+  ['Workbooks & More',L([['Anatomy Workbook','82da8cb9cd89463a83dfb81939308ace'],['Histology Lab Book','6946f0a4804340fa935a970877e9a594'],['Fundamentals Workbook','e8a5eeff7e13402c94032c1804000703'],['Physiology Workbook','0af26614cc904a9c85bef0063edea795'],['Physiology Assignment','edd13d90bf494065b0be212c9abd6ccb'],['Beta Blocker Worksheet','de8a8e3352cb4d09a6eb64797509460b'],['Pharma Assessment','6d53ee5eb3bf4c40bcaa40bd3304bd4a'],['Pharma Google Form (Anticholinergic)','01add7f083f54e7fb788b88b1b2d09b3'],['Pharma Assignment Steps','3550dc954a7b437cb9860ce72f15fdbb'],['Intro to Pathology Workbook','9ca466bbd25e4efe903452d51db4f5b2'],['Pathology Workbook 1','6ddb4c46e08c442893e49622e49b1875'],['Pathology Workbook 2','7713aecfc18f4e0cb5285cdce190c08a'],['Pathology Workbook 3','91e3fd01609d46e094959a4dffe92147'],['Pathology Workbook 4','13c1d18cf6534b77bf05046612138e00'],['Pathology Workbook (Last)','b00213ed99da4e1fa506323f9c1a0640'],['Lab Pathology: Cell Injury','b5ba70a1795b47f1a9d5bacb0203fc58'],['Lab Pathology: Edema & Congestion','49669cfada9f4d0a898f6e93ed338409'],['Lab Pathology: Gangrene & Thrombosis','9398a049446c4308a9d9f9f5ae3e2e1d'],['Pathology Google Form','20778b38f3bf408387e2ededf1414aab'],['Parasitology Review Answers','f62ab343eb3e4876bfe3a5de2cdc4f4d'],['Immune Review Answers 1','50d89fe9dae2453292737c80e3823dec'],['Immune Review Answers 2','fc24b46dcfaf44ec9cece5f15628fa3c']])],
+  ['Exam Files',L([['Histology Formative','0c89980e74674214bdf3273ab9ed5da9'],['Physiology Formative 1','7492ea0fd7a94bab8565cfd2c2cc1195'],['Physiology Formative 2','f32db1781da64a7cb049db0d35e0dffa'],['Pharma Pop Quiz 1','cbe4236c50264ac8b1d5c2d832317cc8'],['Pharma Pop Quiz 2','705260dda20b4e80a5f5ae00e881894d'],['Pathology Formative 1','dc172fe500f2435394f043d53c96cd50'],['Pathology Formative 2','73f700045c4349fd8190bc89798c3c54'],['Pathology Formative 3','f7c89da693db47cd8f32b9ba7f22e791']])]]})}]},
+ {id:'git',em:'🍽️',g:1,name:'GIT',ab:'GI',c:'#ff5fa2',sub:'Gastrointestinal tract',subs:[{n:'GIT',d:S({video:1,
+  hz:[['Large Intestine Anatomy','a404067330fc4988a15c52d7730d2574'],['Small Intestine Anatomy','a962d6790a49459f8afbe4cf464023bd'],['GIT Hormones','03c8c532421c4eb4b6f8608609e8ab40'],['Diarrhea Treatment','ae99afe7a3694b2c9f85bd37886f0599'],['Antiemetics','70be3e7abfc0464abd6f7876b8f9daba']],
+  sup:[['Lab Micro Answers','e42335079ff2408e8df2fd5ae9657286'],['Lab Micro Google Form','3ee478471dd94d5aaffc69187f4d6ee6']],
+  exam:[['Pre-Exam Test','b0a094d461cd4ecb80514648e2a84394'],['Pathology Formative 1','cc9e539424dc487caf248ddca8c9af16'],['Pathology Formative 2','be3a660756434e8197d12a1d7aaeb4ba'],['Pop Quiz','4b6cb226a5b5408092d7bda7d2e8c89e']]})}]},
+ {id:'urinary',em:'💧',g:1,name:'Urinary',ab:'UR',c:'#c8ff4d',sub:'Kidney & urinary system',subs:[{n:'Urinary',d:S({video:1,
+  hz:[['Kidney Anatomy (External)','c1c74a5f78d341a1a962b0fb90ae9421'],['Kidney Anatomy (Internal)','d32d33c820614aeca215daadb228d88a'],['Kidney Physiology','1f2efffca95f4c388bfe5f362a408077'],['Cystic Disease Pathology','cd00ebeae85a483d99e95fe2ab794af7'],['Cystitis','e4246581dc844944be3c02ddcbf00246']],
+  sup:[['Biochemistry Lab','6abcf1ac815a4c02b0dd84c1ede72e55'],['Google Sheets Revision','b2455db7b8ce4feaabdd1d465e9c0bae']],
+  exam:[['Anatomy Pop Quiz','39a8beed397b4dad8d67c9cbb26bd9e2'],['Formative','b12d2b484ed845d19bfa7150fb77a5a2']]})}]},
+ {id:'repro',em:'🥚',g:1,name:'Reproductive',ab:'RP',c:'#1fd6ff',sub:'Male & female reproductive system',subs:[{n:'Reproductive',d:S({video:1,
+  hz:[['Male Organs Anatomy','afda248d3d7f4e1b840cbff0ce3989af'],['Female Organs Anatomy','cd8325aa9b87451b85c96457f68f3fac'],['Sex Hormones','064900f0a77a4e3186095f3800d4e878'],['Puberty','a885bd6b7f2346c2bcf8d9ffe1554d0a'],['Uterine Pathology','f12aa55063fe4944b348c722eaa68583']],
+  sup:[['Reproductive Google Form','497c0c85d60c4df8907b05d9b782f39d'],['Anatomy Google Form','739ce510ac11481e9b04365c8e65129c']],
+  exam:[['Histology Pop Quiz','7b6814dfab584376ad5867ee0ccc64e3']]})}]},
+ {id:'ibls',em:'🩸',g:2,name:'IBLS',ab:'IB',c:'#ff5fa2',sub:'Blood & lymphatic system',subs:[{n:'IBLS',d:S({video:1,gs:F('older',[['Physiology','GS-IBLS-Physiology.pdf']]),
+  hz:[['Physiology Week 1','9e360ef0b9b04cc3b594a9c7d0b52f90'],['Spleen Anatomy','99607998d0d04692abc622d6b97d4a9b'],['Intro to Anemia','3ae67ae17e474f59b810171725563889'],['Iron Deficiency Anemia','97f6cc97ad794e92b532e426ee8d2031'],['Hematopoiesis','f0a9a639d3d949d0a829625934a63cb7']],
+  sup:[['Report Key Words','0096e161ec3c4c598ddd1cd4a5579134'],['Report','1191a0d49c334cbfb068037ffab77105'],['Empty Reports (Training)','14a81a8eda0a48d4a30dcd4c536793ad'],['Blood Sample Summary','aa4ca8a18c454b60b1facbd711c29781'],['Micro Lab (OSPE)','066701b9ea124526b5174c8ed80514a2'],['Empty Micro Lab (Training)','30bf3715eb904f68b88b6aa384070300'],['Microbiology Lab Form','079c0338d74243f8823205ab986b9227'],['Medicine Google Form','db3025f31b3c4c328eda753a8a090140']],
+  exam:[['Quiz','be6f2c757aae468c87bccebfb100fbbb'],['Formative for Final','bbe5066a179d438286ffdee7cd718ecb'],['Pop Quiz 1','38f69e80b81c4c0ca2375b43c09938c8'],['Physiology Formative','95577e83c32b4dd692539dd4a798109f'],['Physiology Formative Answers','d99a1520f6414ea5921f5194dcb008a1'],['Clinical Patho Formative','8afa4ec8d07d4800a8fb5f2d35605206'],['Clinical Patho Formative Answers','2022eb43531544dea9145d201d3114f7'],['History Taking Quiz','d00ed140d36c448c81aec5eb9e88db37'],['Final','e916962d032140ea98879150c6d362f8'],['Diagnosis','b5a31fbef1bf4dbdb4f3f9542bb77c69']]})}]},
+ {id:'cvs',em:'🫀',g:2,name:'CVS',ab:'CV',c:'#c8ff4d',sub:'Cardiovascular system',subs:[{n:'CVS',d:S({video:1,
+  hz:[['Mechanical Response of the Heart','5f4df81dc5d14da89f8386d66510eb09'],['Cardiac Cycle','1f2efffca95f4c388bfe5f362a408077'],['Cardiac Output','d32d33c820614aeca215daadb228d88a'],['ECG','6cdcab0d40e64fc6a837dc61e67b095f'],['Hemodynamics','78af572d161a44c0ac67ad81a653a3e2']],
+  sup:[['Medicine Workbook','d9b049a17e02480abfca781b01cfb63f']],
+  exam:[['Pre-Exam Quiz 2022','38d0302abfb44ed7a45c325c6e9a7ca8'],['Quiz 2021–2022','6b59112ed8fd42798d5a1fcc872883e4'],['Quiz 2020–2021','69474e1219764e6ca5ad93775ca44264'],['Quiz 2017–2019','9f6f5146d59c4022a5581a2e6c3cf307'],['Anatomy Quiz 2020–2021','16a3f90295da45b083bf74615add1d9b'],['Anatomy Formative 1','667b8f6691f545e187d42120788c0e71'],['Anatomy Formative 2','1f079c87dd8c4df89c487053a0f5f21b'],['ECG Formative 2021','88959a455a6f4a12b524b30c167654f8'],['ECG Formative','69c4da5e9413484ca9e72908b1952931'],['Final 2021–2022','2263586b72544c4393ec4a737b0b3541'],['Final 2020–2021','260d1b80e03f4cb28a752710d810d11f'],['Final 2018–2019','1a7a8039e1bc4e439d4bc04e5a6e2c4e'],['OSCE & OSPE 2021–2022','ba83f74e6e2d493fa0d241b12e4a9ac1']]})}]},
+ {id:'resp',em:'🫁',g:2,name:'Respiratory',ab:'RS',c:'#1fd6ff',sub:'Respiratory system',subs:[{n:'Respiratory',d:S({video:1,gs:F('older',[['Physiology (Final)','GS-RESP-Physiology-Final.pdf'],['Embryology','GS-RESP-Embryology.pdf'],['Pathology (Final Part)','GS-RESP-Pathology-Final.pdf']]),
+  hz:[['Physiology Final Revision','4d06cc725ed447549797b1b42dedc770'],['Pathology Final Revision','45d67904bfb9468f9b10e8a3ceb085a2'],['Embryology Final Revision','129714f93caf427e907be985a0449241'],['Obstructive Lung Disease','2df6be27bc8843249f55c700d482fe78'],['Restrictive Lung Disease','ddb8d49efbdb4ca4b7d4615e3fc888b2'],['Granulomatous Disease','98cdecfc8f734f358cc79fface4ef573'],['Pneumonia','88e75ba9cb144cc4833a4a91dcb734fc'],['Mechanism of Breathing','a804ee138c18409b93fe62ae5086f9b0']],
+  sup:[['Physiology Workbook 1','dd9676bfc225465eb27178a1f1e27f50'],['Physiology Workbook 2','7cbd5b38969e44d3a0cc381d211a4b89'],['Physiology Google Form','250f49b50aba411ba7e48e6ccc81944f'],['Pathology Google Form','15fbeacbc5e049bebccf06edba5c0a85'],['Micro Workbook','f3db42b1bd354b8b80ea73e45d972856']],
+  exam:[['Quiz 26','d9b0c0292c14497cb1e8cd61063ad7cc'],['Quiz 25','d781b4d904084838b9ac767661eb3b89'],['Quiz 24','4f3cebfe19844c8bbb066a5c34ca5382'],['Quiz 23','afd4895a392a4c9a836d0743c9be7feb'],['Quiz Formative','81ef867e468f46b0b3a83ce178fa6b51'],['Physiology Formative (Final)','3884011715cf49e281e71ab30074aabc'],['RS Examination Quiz','118eab6a4dcd4d60aebea15315b66ceb'],['History Taking Quiz 1','a72b5d6ddee44630a28a34a7169a7dff'],['History Taking Quiz 2','d1d0baf512474581bcb22bd4118774ed'],['Final 26 – Theory','b7b55a3198414983839bfbdf25ac62ad'],['Final 24','ed7cb968ded1471fb6378cf03033503f'],['Final 23','3bed573582574b04a7f2744875aadc2b'],['Final 26 – OSCE','be42d80c01ca45708d525b4675c87036'],['Final 26 – OSPE','d3633125671d494ab0913233f9ab09b0']]})}]},
+ {id:'endo',em:'🧬',g:3,name:'Endocrine',ab:'EN',c:'#ff5fa2',sub:'Endocrine system',subs:[{n:'Endocrine',d:S({video:1,gs:F('older',[['Physiology (Posterior Pituitary)','GS-ENDO-Physiology.pdf'],['Anatomy','GS-ENDO-Anatomy.pdf'],['Parathyroid Gland','GS-ENDO-Parathyroid.pdf']]),
+  hz:[['Vitamin D Biochemistry','63c414e72f464e8281148ed99a1cfa94'],['Thyroid Physiology','1f2efffca95f4c388bfe5f362a408077'],['Posterior Pituitary Physiology','f290639f952449eab09beed18a7fd608'],['Pituitary Pathology','6b8bf7e0c9214a1a93650b4bd0dc6923'],['Pituitary Disorders Treatment','808265a441b749b2883b38ee654895d2']],
+  sup:[['Medicine Workbook','ce2d5fb1ab3b49cb85c8066c0711710a'],['Pedia Workbook','808716fdf2e049feacc2f5d7065fc211'],['Pathology Workbook','dcdb6847b23b41b3b55ea6c3749a31ec']],
+  exam:[['Quiz 26','8d31c01ec54a43e9989007f381ab6677'],['Quiz 25','3fddd165cb5e46f0bfd2b0c032db5443'],['Quiz 24','59a491dfe1094ecaa8419386024aa5bf'],['Quiz 23','637acac20e344c10a255d4778fe90214'],['Physiology Formative','3573036718194b86a5ba9e0c5ac2ae8e'],['Clinical Patho Formative','d04e9cee6f1f41308322501924613f6b'],['Final 26 – Theory','d3bd1b15b38143f29c317b719ccdcefb'],['Final 25','7c98986a8eb54c198ed1ce2e789c85ac'],['Final 24 – Theory','584bc595a936498397789b8858273008'],['Final 23','d8dfce0f1144493daa48756af899c778'],['Final 26 – OSPE & OSCE','e7b7c8d2d22f486f897cc8bb1028a135'],['Final 24 – OSPE','67f83fdd14974b88b3d98f0cd64f6195']]})}]},
+ {id:'msk',em:'🦴',g:3,name:'MSK',ab:'MS',c:'#c8ff4d',sub:'Musculoskeletal system',subs:[{n:'MSK',d:S({video:1,
+  hz:[['Upper Limb Anatomy','8925ab89da7c441ebad5b8c646d5ba28'],['Bone Growth','86cf1ef234064d7dab330b5ea36fda05'],['Nerve Physiology','bdd1b4aa2a5a4d6f9eeb58b395269a34'],['Congenital Bone Diseases','d2983d20a074414591409d8572ae3a0b'],['Bone Healing Pathology','31a4b5c2dd2343a1bdc3e233453d8f66']],
+  sup:[['Clinical Anatomy','137f2abc22c941499c7709eb3466f81a']],
+  exam:[['Quiz 26','44ba613093d64b8abf0f70bb2b40fea3'],['Quiz 24','f62e9d84dc2f48c7a9020b98ba02ec85'],['Quiz 23','1767390b8c124ec0910d20f57ea9403e'],['Final 24','373bd959c5e646e0ad73f295cd5282e1'],['Final 23','bf00e9b933584c5bbf069b326a5872ed'],['Test Bank 1','65f8929594a749d8b491bbc1e3564dba'],['Test Bank 2','89ebf071b5cd4b049f430ae43469e7b3'],['Test Bank 3','6c07ecd36638409db9d1d0827f5a689c'],['Test Bank 4','51843044b39c4ac9b739c3c3ad289c1d'],['Test Bank 5','3712ce205218405591bc39c1d2cc543a'],['Test Bank 6','5c2705c82b52477c85749ba4097d200e']]})}]},
+ {id:'cns',em:'🧠',g:3,name:'CNS',ab:'CN',c:'#1fd6ff',sub:'Central nervous system',subs:[{n:'CNS',d:S({hz:F('cns',[['General Function of the CNS','HZ-General-Function-of-the-CNS.pdf'],['Synaptic Transmission','HZ-Synaptic-Transmission.pdf'],['Motor Cortex Physiology','HZ-Motor-Cortex-Physiology.pdf'],['Basal Ganglia Physiology','HZ-Basal-Ganglia-Physiology.pdf'],['Inflammatory Diseases of the CNS','HZ-Inflammatory-Diseases-of-the-CNS.pdf'],['CNS Question Final','HZ-CNS-Question-Final.pdf']]),sup:F('cns',[['Physiology Key Points','Physiology-Key-Points.pdf'],['Clinical Pathology','Clinical-Pathology.pdf'],['Medicine 1','Medicine-1.pdf'],['Medicine 2','Medicine-2.pdf'],['Medicine 3','Medicine-3.pdf'],['PBL 1','PBL-1.pdf'],['PBL 2','PBL-2.pdf']]),exam:F('cns',[['Quiz #26','Quiz-26.pdf','2023'],['Quiz 1 (Past Years)','Quiz-1-Past-Years.pdf','2023'],['Quiz 2 (Past Years)','Quiz-2-Past-Years.pdf','2023'],['Quiz 3 (Past Years)','Quiz-3-Past-Years.pdf','2023'],['Final Theory #26','Final-Theory-26.pdf','2023'],['Final (Past Years)','Final-Past-Years.pdf','2023'],['Final OSPE & OSCE #26','Final-OSPE-OSCE-26.pdf','2023'],['Final OSPE (Past Years)','Final-OSPE-Past-Years.pdf','2023']])})}]},
+ {id:'checklist',em:'✅',g:8,name:'Checklist',title:'Checklist · IBLS · CVS · Respiratory · Endocrine · MSK · CNS',ab:'CL',c:'#c8ff4d',sub:'IBLS · CVS · Respiratory · Endocrine · MSK · CNS',subs:[{n:'IBLS',d:S({hz:null,sup:null,exam:null,check:T([['IBLS - Checklist: Clinical Pathology Reports',1919]]),checkNote:"From our batch (#26). Some points and topics may change, so don't rely on them 100%. These files are large, so they open in the Telegram channel."})},{n:'CVS',d:S({hz:null,sup:null,exam:null,check:T([['CVS - Checklist: Anatomy Practical 1: External & Internal Features of the Heart',1921],['CVS - Checklist: Anatomy Practical 2: Blood Supply of the Heart, Mediastinum & Thoracic Bones',1922],['CVS - Checklist: Anatomy Practical 3: Blood Vessels of the Body 1, 2 & Revision',1923],['CVS - Checklist: CVS Local Examination',1924]]),checkNote:"From our batch (#26). Some points and topics may change, so don't rely on them 100%. These files are large, so they open in the Telegram channel."})},{n:'Respiratory',d:S({hz:null,sup:null,exam:null,check:T([['Respiratory - Checklist: Anatomy Practical 1: Thoracic Cage & Nasal Cavity',1926],['Respiratory - Checklist: Anatomy Practical 2: Lower Respiratory System & Intercostal Spaces',1927],['Respiratory - Checklist: RS Local Examination',1928],['Respiratory - Checklist: Hilum of the Lungs',1929]]),checkNote:"From our batch (#26). Some points and topics may change, so don't rely on them 100%. These files are large, so they open in the Telegram channel."})},{n:'Endocrine',d:S({hz:null,sup:null,exam:null,check:T([['Endocrine - Checklist: Anatomy Practical 1: Pituitary, Thyroid & Endocrine',1931],['Endocrine - Checklist: Thyroid Examination',1932]]),checkNote:"From our batch (#26). Some points and topics may change, so don't rely on them 100%. These files are large, so they open in the Telegram channel."})},{n:'MSK',d:S({hz:null,sup:null,exam:null,check:T([['MSK - Checklist: Anatomy Practical 1',1934],['MSK - Checklist: Anatomy Practical 2',1935],['MSK - Checklist: Anatomy Practicals 7 & 8',1936],['MSK - Checklist: Anatomy Practicals 9 & 10',1937],['MSK - Checklist: Anatomy Practical 6',1938],['MSK - Checklist: Anatomy Practicals 11 & 12',1939],['MSK - Checklist: Anatomy Practicals 13 & 14',1940],['MSK - Checklist: MSK Local Examination',1941]]),checkNote:"From our batch (#26). Some points and topics may change, so don't rely on them 100%. These files are large, so they open in the Telegram channel."})},{n:'CNS',d:S({hz:null,sup:null,exam:null,check:T([['CNS - Checklist: Anatomy Practical 1',1943],['CNS - Checklist: Anatomy Practical 2',1944],['CNS - Checklist: Anatomy Practical 3',1945],['CNS - Checklist: Anatomy Practical 4',1946],['CNS - Checklist: Anatomy Practical 5 (with Expected Questions)',1947],['CNS - Checklist: CSL 1: Sensory Examination',1948],['CNS - Checklist: CSL 2: Cranial Nerves Examination',1949],['CNS - Checklist: CSL 3: Motor Examination',1950]]),checkNote:"From our batch (#26). Some points and topics may change, so don't rely on them 100%. These files are large, so they open in the Telegram channel."})}]},
+{id:'minors',em:'👁️',g:4,name:'Minors · Ophtha & ENT',title:'Skill Lab · Patient Safety · Ophtha · ENT',ab:'MI',c:'#ff5fa2',sub:'Skill Lab · Patient Safety · Ophtha · ENT',subs:[
+  {n:'Skill Lab',d:S({sup:null,hz:F('minors',[['Skill Lab - Vital Signs','HZ-Vital-Signs.pdf'],['Skill Lab - Abdominal Examination','HZ-Abdominal-Examination.pdf'],['Skill Lab - Thyroid Examination','HZ-Thyroid-Examination.pdf'],['Skill Lab - Cerebellar Examination','HZ-Cerebellar-Examination.pdf'],['Skill Lab - Foley Catheter','HZ-Foley-Catheter.pdf'],['Skill Lab - Clinical Skills Questions','HZ-Clinical-Skills-Questions.pdf']]),exam:F('minors',[['Skill Lab - Final MCQs (Batch 24)','SL-Final-MCQs-Batch-24.pdf','2023'],['Skill Lab - Final OSPE (Batch 24)','SL-Final-OSPE-Batch-24.pdf','2023'],['Skill Lab - OSPE Extra Page (Batch 24)','SL-OSPE-Extra-Page.pdf','2023']])})},
+  {n:'Patient Safety',d:S({sup:null,hz:F('minors',[['Patient Safety - Effective Team Player','HZ-Effective-Team-Player.pdf'],['Patient Safety - Learning from Errors','HZ-Learning-from-Errors.pdf'],['Patient Safety - Quiz 2 Questions','HZ-Patient-Safety-Quiz-2-Questions.pdf']]),exam:F('minors',[['Patient Safety - Final #26','PS-Final-26.pdf','2023'],['Patient Safety - Key Terms & Definitions','PS-Key-Terms.pdf','2023']])})},
+  {n:'Ophtha',d:S({sup:null,hz:F('minors',[['Ophtha - Anatomy of the Eye','HZ-Anatomy-of-the-Eye.pdf'],['Ophtha - Refractive Errors','HZ-Refractive-Errors.pdf'],['Ophtha - Eyelid Disorders','HZ-Eyelid-Disorders.pdf'],['Ophtha - Conjunctival Disorders','HZ-Conjunctival-Disorders.pdf'],['Ophtha - Retinal Disorders','HZ-Retinal-Disorders.pdf'],['Ophtha - Quiz Questions','HZ-Ophtha-Quiz-Questions.pdf']]),exam:F('minors',[['Ophtha - Midterm #26','OPH-Midterm-26.pdf','2023'],['Ophtha - Midterm (Past Years)','OPH-Midterm-Past-Years.pdf','2023'],['Ophtha - Final #26','OPH-Final-26.pdf','2024'],['Ophtha - Final (Batch 25)','OPH-Final-Batch-25.pdf','2024'],['Ophtha - Question Bank','OPH-Question-Bank.pdf','2024'],['Ophtha - OSPE File #26','OPH-OSPE-File-26.pdf','2023'],['Ophtha - Final OSPE 1 (Batch 25)','OPH-OSPE-1.pdf','2024'],['Ophtha - Final OSPE 2 (Batch 25)','OPH-OSPE-2.pdf','2024']])})},
+  {n:'ENT',d:S({sup:null,hz:F('minors',[['ENT - Chronic Otitis Media','HZ-Chronic-Otitis-Media.pdf'],['ENT - Complications of Otitis Media','HZ-Complications-of-Otitis-Media.pdf'],['ENT - Acute Sinusitis','HZ-Acute-Sinusitis.pdf'],['ENT - Allergic Rhinitis','HZ-Allergic-Rhinitis.pdf'],['ENT - Ear Examination','HZ-Ear-Examination.pdf']]),exam:F('minors',[['ENT - Midterm #26','ENT-Midterm-26.pdf','2023'],['ENT - Final #26','ENT-Final-26.pdf','2024'],['ENT - Question Bank','ENT-Question-Bank.pdf','2024']])})}]},
+ {id:'family',em:'👨‍👩‍👧',g:5,name:'Family Medicine',title:'Family Medicine · Community · Psychiatry · Ethics',ab:'FM',c:'#c8ff4d',sub:'Family Medicine · Community · Psychiatry · Ethics',subs:[
+  {n:'Family Medicine',d:S({sup:F('family',[['Family Medicine - Dr Fathi\'s Key Points & Drugs','FM-Dr-Fathi-Key-Points.pdf']]),hz:F('family',[['Family Medicine - Headache','HZ-FM-Headache.pdf'],['Family Medicine - Diabetes','HZ-FM-Diabetes.pdf'],['Family Medicine - Asthma','HZ-FM-Asthma.pdf'],['Family Medicine - Low Back Pain','HZ-FM-Low-Back-Pain.pdf'],['Family Medicine - Cancer Screening','HZ-FM-Cancer-Screening.pdf'],['Family Medicine - Questions File','HZ-FM-Questions.pdf']]),exam:F('family',[['Family Medicine - Major Exam #26','FM-Major-26.pdf','2024'],['Family Medicine - Final #26','FM-Final-26.pdf','2024'],['Family Medicine - Final (Batch 25)','FM-Final-25.pdf','2024'],['Family Medicine - Final Revision (Batch 22)','FM-Final-Revision-22.pdf','2024'],['Family Medicine - Test Bank (Batch 25)','FM-Test-Bank-25.pdf','2024'],['Family Medicine - Exam (Batch 23)','FM-Exam-23.pdf','2024'],['Family Medicine - Exam (Batch 21)','FM-Exam-21.pdf','2024'],['Family Medicine - OSPE #26','FM-OSPE-26.pdf','2024'],['Family Medicine - OSCE (Batch 25)','FM-OSCE-25.pdf','2024'],['Family Medicine - OSPE (Batch 22)','FM-OSPE-22.pdf','2024']])})},
+  {n:'Community Medicine',d:S({sup:null,hz:F('family',[['Community - Primary Health Care','HZ-CM-Primary-Health-Care.pdf'],['Community - Surveillance','HZ-CM-Surveillance.pdf'],['Community - Prevention','HZ-CM-Prevention.pdf'],['Community - Cycle of Infection','HZ-CM-Cycle-of-Infection.pdf'],['Community - Elimination & Eradication','HZ-CM-Elimination-Eradication.pdf'],['Community - Final Questions File','HZ-CM-Final-Questions.pdf']]),exam:F('family',[['Community - Midterm #26','CM-Midterm-26.pdf','2024'],['Community - Final #26','CM-Final-26.pdf','2024'],['Community - All Laws & Formulas','CM-All-Laws.pdf','2024'],['Community - OSPE File #26','CM-OSPE-File.pdf','2024']])})},
+  {n:'Psychiatry',d:S({sup:null,hz:F('family',[['Psychiatry - Personality Disorders','HZ-PSY-Personality-Disorders.pdf'],['Psychiatry - Somatic Symptom Disorders','HZ-PSY-Somatic-Symptom.pdf'],['Psychiatry - Neurocognitive Disorders','HZ-PSY-Neurocognitive.pdf'],['Psychiatry - Psychiatric Emergency','HZ-PSY-Emergency.pdf'],['Psychiatry - Trauma & Stress Disorders','HZ-PSY-Trauma-Stress.pdf']]),exam:F('family',[['Psychiatry - Midterm #26','PSY-Midterm-26.pdf','2024'],['Psychiatry - Midterm (Batch 25)','PSY-Midterm-25.pdf','2024'],['Psychiatry - Final #26','PSY-Final-26.pdf','2024'],['Psychiatry - Final (Batch 25)','PSY-Final-25.pdf','2024'],['Psychiatry - Final Questions','PSY-Final-Questions.pdf','2024'],['Psychiatry - Doctor\'s Questions (Answered)','PSY-Doctor-Questions.pdf','2024'],['Psychiatry - Questions Collection (New)','PSY-Questions-New.pdf','2024'],['Psychiatry - Matching Questions','PSY-Matching.pdf','2024'],['Psychiatry - Clinical Cases','PSY-Cases.pdf','2024']])}),warn:'These files are from the previous doctor. Everything changed after he left.'},
+  {n:'Ethics',d:S({sup:null,hz:F('family',[['Ethics - Autonomy & Consent','HZ-ETH-Autonomy-Consent.pdf'],['Ethics - Privacy & Confidentiality','HZ-ETH-Privacy-Confidentiality.pdf'],['Ethics - Patients\' Rights & Responsibilities','HZ-ETH-Patients-Rights.pdf'],['Ethics - Ethics & Pharmacy Law','HZ-ETH-Pharmacy-Law.pdf'],['Ethics - Resource Allocation','HZ-ETH-Resource-Allocation.pdf']]),exam:F('family',[['Ethics - Final #26','ETH-Final-26.pdf','2024'],['Ethics - Final (Batch 25)','ETH-Final-25.pdf','2024'],['Ethics - Old Finals (Past Batches)','ETH-Old-Finals.pdf','2024']])})}]},
+ {id:'surgery',em:'🩻',g:6,name:'Surgery & Orthopedics',title:'Surgery · Orthopedics',ab:'SO',c:'#1fd6ff',sub:'Surgery · Orthopedics',subs:[
+  {n:'Surgery',d:S({sup:null,hz:F('surgery',[['Surgery - Hernia & Anatomy','HZ-SUR-Hernia-Anatomy.pdf'],['Surgery - Inguinoscrotal Diseases','HZ-SUR-Inguinoscrotal.pdf'],['Surgery - Biliary Diseases','HZ-SUR-Biliary.pdf'],['Surgery - Thyroid Diseases','HZ-SUR-Thyroid.pdf'],['Surgery - Malignant Breast Diseases','HZ-SUR-Breast-Malignant.pdf'],['Surgery - Polytrauma','HZ-SUR-Polytrauma.pdf'],['Surgery - Burn','HZ-SUR-Burn.pdf'],['Surgery - Final Questions File','HZ-SUR-Final-Questions.pdf']]),gs:F('surgery',[['Surgery - Breast (Anatomy & Diseases)','GS-Breast.pdf'],['Surgery - Salivary Glands','GS-Salivary-Gland.pdf'],['Surgery - Anal Canal (Anatomy & Diseases)','GS-Anal.pdf'],['Surgery - Intestinal Diverticula','GS-Diverticula.pdf'],['Surgery - Intestinal Polyps','GS-Polyps.pdf'],['Surgery - Acute Abdomen','GS-Acute-Abdomen.pdf']]),exam:F('surgery',[['Surgery - Periodic Test 1 #26','SUR-Periodic-1-26.pdf','2024'],['Surgery - Periodic Test 2 #26','SUR-Periodic-2-26.pdf','2024'],['Surgery - Periodic Test 2 Retest #26','SUR-PT2-Retest-26.pdf','2024'],['Surgery - Final First Term #26','SUR-Final-T1-26.pdf','2025'],['Surgery - Final Question Bank (Group 3)','SUR-Final-QBank-G3.pdf','2024'],['Surgery - Old Test Banks','SUR-Old-Test-Banks.pdf','2024'],['Surgery - OSPE Collection','SUR-OSPE-Collection.pdf','2024'],['Surgery - OSPE: Skin Surgery','SUR-OSPE-Skin.pdf','2024'],['Surgery - OSPE: Intestinal Obstruction & Acute Abdomen','SUR-OSPE-IO-Acute-Abdomen.pdf','2024'],['Surgery - OSPE (Batch 25, Term 1)','SUR-OSPE-25-T1.pdf','2024'],['Surgery - OSPE (Batch 25, Term 2)','SUR-OSPE-25-T2.pdf','2024'],['Surgery - OSCE Collection','SUR-OSCE.pdf','2024']]),short:F('surgery',[['Surgery - DM Foot','SC-DM-Foot.pdf'],['Surgery - Appendicitis','SC-Appendicitis.pdf'],['Surgery - Intestinal Obstruction','SC-Intestinal-Obstruction.pdf'],['Surgery - Hernia','SC-Hernia.pdf'],['Surgery - Stoma & Diverticulitis','SC-Stoma-Diverticulitis.pdf'],['Surgery - Lipoma','SC-Lipoma.pdf'],['Surgery - Cholecystitis','SC-Cholecystitis.pdf'],['Surgery - Cellulitis','SC-Cellulitis.pdf'],['Surgery - Thyroid','SC-Thyroid.pdf'],['Surgery - Short Case Questions','SC-Questions.pdf'],['Surgery - Hospital Questions: Appendicitis','SCH-Appendicitis.pdf'],['Surgery - Hospital Questions: DM Foot','SCH-DM-Foot.pdf'],['Surgery - Hospital Questions: Hernia','SCH-Hernia.pdf'],['Surgery - Hospital Questions: Gallbladder Stones','SCH-Gallbladder.pdf'],['Surgery - Hospital Questions: Cellulitis','SCH-Cellulitis.pdf'],['Surgery - Hospital Questions: Stoma & Diverticulitis','SCH-Stoma.pdf'],['Surgery - Hospital Questions: Thyroid','SCH-Thyroid.pdf']])})},
+  {n:'Orthopedics',d:S({sup:null,hz:F('surgery',[['Ortho - Final Questions File','HZ-ORT-Final-Questions.pdf'],['Ortho - Quiz Questions File','HZ-ORT-Quiz-Questions.pdf']]),exam:F('surgery',[['Ortho - Midterm #26','ORT-Midterm-26.pdf','2024'],['Ortho - Final #26','ORT-Final-26.pdf','2024'],['Ortho - Final (Batch 25)','ORT-Final-25.pdf','2024'],['Ortho - Final 2024','ORT-Final-2024.pdf','2024'],['Ortho - Predicted Questions','ORT-Predicted-Questions.pdf','2024'],['Ortho - Past Exam Questions','ORT-Past-Exams.pdf','2024'],['Ortho - MCQs','ORT-MCQs.pdf','2024'],['Ortho - MCQs (Mullhem)','ORT-MCQs-Mullhem.pdf','2024'],['Ortho - OSPE (Complete)','ORT-OSPE-Complete.pdf','2024'],['Ortho - OSPE (Mullhem)','ORT-OSPE-Mullhem.pdf','2024'],['Ortho - OSCE: Hand & Wrist Examination','ORT-Wrist-OSCE.pdf','2024'],['Ortho - OSCE: History Taking Checklist','ORT-History.pdf','2024'],['Ortho - OSCE: History Taking Script','ORT-History-2.pdf','2024']])})}]},
+ {id:'medicine',em:'🩺',g:6,name:'Internal Medicine & Dermatology',title:'Internal Medicine · Dermatology',ab:'IM',c:'#ff5fa2',sub:'Internal Medicine · Dermatology',subs:[{n:'Internal Medicine',d:S({sup:null,hz:F('medicine',[['Internal Medicine - Heart Failure','HZ-Heart-Failure.pdf'],['Internal Medicine - Hypertension','HZ-Hypertension.pdf'],['Internal Medicine - Pneumonia','HZ-Pneumonia.pdf'],['Internal Medicine - Stroke (CVA)','HZ-Stroke.pdf'],['Internal Medicine - Liver Cirrhosis','HZ-Liver-Cirrhosis.pdf'],['Internal Medicine - Chronic Kidney Disease','HZ-CKD.pdf'],['Internal Medicine - Anemia','HZ-Anemia.pdf'],['Internal Medicine - Diabetes Mellitus','HZ-Diabetes.pdf'],['Internal Medicine - Final Questions File','HZ-IM-Final-File.pdf']]),exam:F('medicine',[['Internal Medicine - Midterm 1 #26','IM-Midterm-26.pdf','2025'],['Internal Medicine - Periodic Test 2 #26','IM-Periodic-2-26.pdf','2025'],['Internal Medicine - Final #26 (Term 2)','IM-Final-26-T2.pdf','2025'],['Internal Medicine - MCQ Practice 2','IM-MCQ-Practice-2.pdf','2025'],['Internal Medicine - Confirmed Questions Bank','IM-Confirmed.pdf','2025'],['Internal Medicine - OSCE: ECG','IM-OSCE-ECG.pdf','2025'],['Internal Medicine - OSCE: Chest & Cardiac X-ray','IM-OSCE-Xray.pdf','2025'],['Internal Medicine - OSCE: Instruments & Procedures','IM-OSCE-Procedures.pdf','2025'],['Internal Medicine - OSCE: Common Procedures','IM-OSCE-Common-Procedures.pdf','2025'],['Internal Medicine - OSCE Lab: ABG','IM-Lab-ABG.pdf','2025'],['Internal Medicine - OSCE Lab: CBC','IM-Lab-CBC.pdf','2025'],['Internal Medicine - OSCE Lab: Kidney Function (RFT)','IM-Lab-RFT.pdf','2025'],['Internal Medicine - OSCE Lab: Liver Function (LFT)','IM-Lab-LFT.pdf','2025'],['Internal Medicine - OSCE Lab: Electrolytes','IM-Lab-Electrolytes.pdf','2025'],['Internal Medicine - OSCE Lab: Pulmonary Function (PFT)','IM-Lab-PFT.pdf','2025'],['Internal Medicine - OSCE: All History Taking','IM-History-Taking.pdf','2025'],['Internal Medicine - Examination: Cardiac + Questions','IM-Cardiac-ExamQ.pdf','2025'],['Internal Medicine - Examination: Respiratory + Questions','IM-Resp-ExamQ.pdf','2025'],['Internal Medicine - Examination: Abdominal + Questions','IM-Abdominal-ExamQ.pdf','2025'],['Internal Medicine - Examination: Neuro + Questions','IM-Neuro-ExamQ.pdf','2025'],['Internal Medicine - Examination: CVS Checklist','IM-CVS-Exam.pdf','2025']]),short:F('medicine',[['Internal Medicine - Short Case Exam #26','IM-ShortCase-Exam-26.pdf','2025'],['Internal Medicine - Short Case: Cardiology','IM-SC-Cardio.pdf','2025'],['Internal Medicine - Short Case: Pulmonology','IM-SC-Pulmonary.pdf','2025'],['Internal Medicine - Short Case: Neurology','IM-SC-Neuro.pdf','2025'],['Internal Medicine - Short Case: GIT & Nephrology','IM-SC-GIT-Nephro.pdf','2025'],['Internal Medicine - Short Case: Infectious Diseases','IM-SC-Infectious.pdf','2025'],['Internal Medicine - Short Case: Hematology','IM-SC-Hematology.pdf','2025'],['Internal Medicine - Short Case: Hematology Notes','IM-SC-Hematology-Notes.pdf','2025'],['Internal Medicine - Neuro Short Case & OSCE Checklists','IM-Neuro-Checklists.pdf','2025'],['Internal Medicine - Short Case Collection','IM-SC-Collection.pdf','2025'],['Internal Medicine - Short Case Collection 2024','IM-SC-Collection-2024.pdf','2025'],["Internal Medicine - Dr Rehab's Short Case Questions",'IM-SC-DrRehab.pdf','2025'],['Internal Medicine - Common Clinical Questions (Answers)','IM-Common-Clinical-Q.pdf','2025'],['Internal Medicine - Approaches (History, DDx & Management)','IM-Approaches.pdf','2025']])})},{n:'Dermatology',d:S({sup:null,hz:F('medicine',[['Dermatology - Skin Anatomy','HZ-Skin-Anatomy.pdf'],['Dermatology - Acne Vulgaris','HZ-Acne.pdf'],['Dermatology - Bacterial Infections','HZ-Bacterial.pdf'],['Dermatology - Viral Infections','HZ-Viral.pdf'],['Dermatology - Fungal Infections','HZ-Fungal.pdf'],['Dermatology - Eczema & Dermatitis','HZ-Eczema.pdf'],['Dermatology - Erythemato-squamous Diseases','HZ-Erythemato-squamous.pdf'],['Dermatology - Final Questions File','HZ-Derm-Final-File.pdf']]),exam:F('medicine',[['Dermatology - Midterm #26','DER-Midterm-26.pdf','2025'],['Dermatology - Final #26','DER-Final-26.pdf','2025'],['Dermatology - Final Questions (Past Years)','DER-Final-Q.pdf','2025'],['Dermatology - Question Collection (Past Years)','DER-Questions.pdf','2025'],['Dermatology - Final OSPE #26','DER-OSPE-Final.pdf','2025'],['Dermatology - OSPE Guide','DER-OSPE.pdf','2025'],['Dermatology - Practical Questions (Past Years)','DER-Practical-Q.pdf','2025'],['Dermatology - OSCE History: Skin Lumps & Nodules','DER-Hx-Lump.pdf','2025'],['Dermatology - OSCE History: Skin Rash','DER-Hx-Rash.pdf','2025'],['Dermatology - OSCE History: Itching','DER-Hx-Itching.pdf','2025'],['Dermatology - OSCE: Examination','DER-Examination.pdf','2025']])})}]},
+ {id:'obgyn',em:'🤰',g:7,name:'OB/GYN',ab:'OG',c:'#c8ff4d',sub:'Obstetrics & Gynecology',subs:[{n:'OB/GYN',d:S({sup:null,hz:F('obgyn',[['OB/GYN - Ectopic Pregnancy','HZ-Ectopic.pdf'],['OB/GYN - Abortion','HZ-Abortion.pdf'],['OB/GYN - Diabetes in Pregnancy','HZ-Diabetes-Pregnancy.pdf'],['OB/GYN - Postpartum Hemorrhage','HZ-PPH.pdf'],['OB/GYN - Uterine Fibroids','HZ-Fibroids.pdf'],['OB/GYN - Infertility','HZ-Infertility.pdf'],['OB/GYN - MRE Questions File','HZ-MRE-Questions.pdf'],['OB/GYN - Quiz 2 Questions File','HZ-Quiz2-Questions.pdf']]),exam:F('obgyn',[['OB/GYN - Midterm #26 (Term 1)','OB-Midterm-26-T1.pdf','2026'],['OB/GYN - Midterm #26 (Term 2)','OB-Midterm-26-T2.pdf','2026'],['OB/GYN - Exam #26 (Term 2)','OB-Exam-26-T2.pdf','2026'],['OB/GYN - MRE (Batch 25)','OB-MRE-25.pdf','2026'],['OB/GYN - Final #26','OB-Final-26.pdf','2026'],['OB/GYN - Full Past Questions Collection','OB-Full-Collection.pdf','2026'],['OB/GYN - Test Bank','OB-Test-Bank.pdf','2026'],['OB/GYN - SMLE Questions','OB-SMLE-Questions.pdf','2026'],['OB/GYN - Final OSPE #26','OB-Final-OSPE.pdf','2026'],['OB/GYN - Final OSCE & OSPE (Batch 25)','OB-Final-OSCE-OSPE-25.pdf','2026'],['OB/GYN - OSPE: Instruments','OB-OSPE-Instruments.pdf','2026'],['OB/GYN - OSPE: CTG','OB-OSPE-CTG.pdf','2026'],['OB/GYN - OSPE: Partogram','OB-OSPE-Partogram.pdf','2026'],['OB/GYN - OSCE: History Taking','OB-OSCE-History.pdf','2026'],['OB/GYN - OSCE: Gynecological Examination','OB-OSCE-Gyn-Exam.pdf','2026'],['OB/GYN - OSCE: Obstetric Examination','OB-OSCE-Obstetric-Exam.pdf','2026'],['OB/GYN - OSCE: PPH Management','OB-OSCE-PPH.pdf','2026'],['OB/GYN - OSCE: Eclampsia Treatment','OB-OSCE-Eclampsia.pdf','2026'],['OB/GYN - OSCE: Labour & Delivery','OB-OSCE-Labor.pdf','2026'],['OB/GYN - OSCE: History & Examination (Full File)','SC-OSCE-History.pdf','2026']]),short:F('obgyn',[['OB/GYN - Short Case Guide','SC-Guide.pdf'],['OB/GYN - Quick Review','SC-Quick-Review.pdf'],['OB/GYN - Amenorrhea','SC-Amenorrhea.pdf'],['OB/GYN - Menorrhagia','SC-Menorrhagia.pdf'],['OB/GYN - Bleeding in Early Pregnancy','SC-Early-Pregnancy-Bleeding.pdf'],['OB/GYN - Antenatal','SC-Antenatal.pdf'],['OB/GYN - Infertility','SC-Infertility.pdf'],['OB/GYN - PCOS','SC-PCOS.pdf'],['OB/GYN - Menopause','SC-Menopause.pdf'],['OB/GYN - Pelvic Organ Prolapse','SC-Prolapse.pdf']])})}]},
+ {id:'pedia',em:'👶',g:7,name:'Pediatrics',title:'Pediatrics',ab:'PE',c:'#1fd6ff',sub:'Pediatrics',subs:[{n:'Pediatrics',d:S({sup:null,hz:F('pedia',[['Pediatrics - Childhood Growth','HZ-PED-Growth.pdf'],['Pediatrics - Child Development','HZ-PED-Development.pdf'],['Pediatrics - Congenital Heart Diseases','HZ-PED-CHD.pdf'],['Pediatrics - Rheumatic Heart Diseases','HZ-PED-RHD.pdf'],['Pediatrics - Neonatal Jaundice','HZ-PED-Jaundice.pdf'],['Pediatrics - Seizures in Children','HZ-PED-Seizures.pdf'],['Pediatrics - Final Questions File','HZ-PED-Final-File.pdf'],['Pediatrics - Midterm Questions File','HZ-PED-Midterm-File.pdf']]),exam:F('pedia',[['Pediatrics - Mid-Rotation Exam #26','PED-Mid-Rotation-26.pdf','2026'],['Pediatrics - Midterm #27','PED-Mid-27.pdf','2026'],['Pediatrics - MEQ #27','PED-MEQ-27.pdf','2026'],['Pediatrics - Midterm & MEQ (Batches 25–26)','PED-Mid-MEQ-25-26.pdf','2026'],['Pediatrics - Milestones','PED-Milestones.pdf','2026'],['Pediatrics - Final Theory #26','PED-Final-Theory-26.pdf','2026'],['Pediatrics - Final #27 (OSCE Stations)','PED-Final-27.pdf','2026'],['Pediatrics - Final (Batch 25)','PED-Final-25.pdf','2026'],['Pediatrics - Confirmed SMLE Questions','PED-Confirmed.pdf','2026'],['Pediatrics - SMLE: Cardiology','PED-SMLE-Cardio.pdf','2026'],['Pediatrics - SMLE: Pulmonology','PED-SMLE-Pulm.pdf','2026'],['Pediatrics - SMLE: Neurology','PED-SMLE-Neuro.pdf','2026'],['Pediatrics - SMLE: Development & Psychiatry','PED-SMLE-Dev-Psych.pdf','2026'],['Pediatrics - SMLE: Hematology & Oncology','PED-SMLE-Hem-Onc.pdf','2026'],['Pediatrics - OSCE & OSPE Final (Full File)','PED-OSCE-OSPE-Final.pdf','2026'],['Pediatrics - Final OSPE 2020','PED-Final-OSCE-2020.pdf','2026'],['Pediatrics - OSPE: Dr Nagham','PED-OSPE-Nagham.pdf','2026'],['Pediatrics - OSPE: Dr Amr','PED-OSPE-Amr.pdf','2026'],['Pediatrics - OSPE: Dr Omnia','PED-OSPE-Omnia.pdf','2026'],['Pediatrics - OSPE: Dr Shereen','PED-OSPE-Shereen.pdf','2026'],['Pediatrics - OSPE: Chest X-ray','PED-OSPE-Chest-Xray.pdf','2026'],['Pediatrics - OSPE: Cardiac X-rays (Notes)','PED-Cardiac-Xray.pdf','2026'],['Pediatrics - OSCE: History Taking (All)','PED-History-All.pdf','2026'],['Pediatrics - OSCE: History Taking','PED-History-Taking.pdf','2026'],['Pediatrics - OSCE: Histories (Dr Nagham)','PED-Histories-DrNagham.pdf','2026']]),shortNote:'The rest of the files are in the channel. Please read them before the exam.',short:F('pedia',[['Pediatrics - Short Case: Down Syndrome','PED-SC-Down.pdf','2026'],['Pediatrics - Short Case: Rheumatic Heart Disease','PED-SC-RHD.pdf','2026'],['Pediatrics - Short Case: VSD','PED-SC-VSD.pdf','2026'],['Pediatrics - Short Case: Neuro & Hematology','PED-SC-Neuro-Hema.pdf','2026']])})}]}
+];
+const groups=[['2nd Year · Semester 1','#1fd6ff'],['2nd Year · Semester 2','#ff5fa2'],['3rd Year · Semester 1','#c8ff4d'],['3rd Year · Semester 2','#1fd6ff'],['4th Year · Semester 1','#ff5fa2'],['4th Year · Semester 2','#c8ff4d'],['5th Year','#1fd6ff'],['6th Year','#ff5fa2'],['Checklist','#c8ff4d']];
+const partners=[['HZ_study','Summaries for every MBBS block','p-hz.jpg','https://t.me/HzStudy','#ffbe55'],['Future Doctors','Medical study channel','p-fd.jpg','https://t.me/+LCAxKis6XWVhZTM0','#ff8fa8'],['Ghadiaa Summary','Simple summaries of key concepts','p-gs.jpg','https://t.me/+R1HMwHyS0IA1ZWE8','#e0607a'],["Don't Give Up",'Explanation videos for each block','p-dgu.png',DGU,'#d6b14a'],['Suadid Alghad','Tips and medical study resources','p-sa.png','https://t.me/ISNC26','#8ea6ff']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const secs=d=>d.custom?d.custom.map(([t,f])=>({t,f})):[{t:'HZ_study Summaries',f:d.hz,k:'hz'},{t:'Ghaidaa Summaries',f:d.gs,k:'gs'},{t:'Superiors Files',f:d.sup},...(d.check?[{t:'Checklist',f:d.check,note:d.checkNote}]:[]),{t:'Exam Files',f:d.exam},...(d.short?[{t:'Short Case',f:d.short,note:d.shortNote}]:[])].filter(x=>x.f);
+const count=m=>m.subs.reduce((a,s)=>a+secs(s.d).reduce((b,x)=>b+x.f.length,0),0);
+const dl='<svg width="16" height="16"><use href="#dl"/></svg>';
+
+$('partners').innerHTML=partners.map(([n,d,i,u,c])=>`<a class="pt" style="--c:${c}" href="${u}" target="_blank" rel="noopener"><img src="img/${i}" alt="${esc(n)} logo"><b>${esc(n)}</b><small>${esc(d)}</small></a>`).join('');
+const card=(m,sem)=>{const n=count(m);return `<a class="card${n?'':' soon'}" style="--c:${m.c}" href="#${m.id}">${sem?`<span class="sem">${sem}</span>`:''}<span class="em" aria-hidden="true">${m.em}</span><b>${esc(m.name)}</b><small>${esc(m.sub)}</small><span class="n">${n?n+' files':'Coming soon'}</span></a>`};
+const yrs=[[0],[8],[1],[2],[3],[4,5,'4th Year'],[6],[7]];
+$('years').innerHTML=yrs.map(y=>{const gs=y.filter(x=>typeof x==='number'),c=groups[gs[0]][1],t=typeof y[y.length-1]==='string'?y[y.length-1]:groups[gs[0]][0];
+ const cards=gs.length>1?gs.flatMap(gi=>mods.filter(m=>m.g===gi).map(m=>card(m))):mods.filter(m=>m.g===gs[0]).map(m=>card(m));
+ return `<div class="yr" style="--c:${c}"><h2><i></i>${t}</h2><div class="cards">${cards.join('')}</div></div>`}).join('');
+
+const all=mods.flatMap(m=>m.subs.flatMap(s=>secs(s.d).flatMap(x=>x.f.map(f=>({m,s:s.n,t:x.t,f})))));
+$('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase(),r=$('res');
+  if(q.length<2){r.innerHTML='';return}
+  const words=q.split(/\s+/);
+  const hit=all.filter(x=>words.every(w=>(x.m.name+' '+x.s+' '+x.t+' '+x.f.n).toLowerCase().includes(w))).slice(0,30);
+  r.innerHTML=hit.length?hit.map(x=>`<div class="row box" style="--c:${x.m.c};padding:12px 16px"><span>${esc(x.f.n)}<br><small style="color:var(--mut)">${esc(x.m.name)} · ${esc(x.t)}</small></span><a class="dlb" href="${x.f.u}" target="_blank" rel="noopener"${x.f.own?` download="${esc(x.f.n.replace(/[\\/:*?"<>|]/g,'-'))}.pdf"`:''}>${x.f.tg?'<svg width="16" height="16"><use href="#tg"/></svg>Open':dl+'Download'}</a></div>`).join(''):'<div class="empty">No files match that yet.</div>';
+});
+
+let cur=null,tab=0;
+function renderMod(m){
+  const s=m.subs[tab].d;
+  $('mhead').style.setProperty('--c',m.c);$('msecs').style.setProperty('--c',m.c);
+  $('mhead').innerHTML=`<div class="wrap"><a class="back" href="#files">← All modules</a><h1>${esc(m.title||m.name)}</h1><span class="chip">${(m.g===4||m.g===5)?'4th Year':groups[m.g][0]}</span>${m.subs.length>1?`<div class="tabs" role="tablist">${m.subs.map((x,i)=>`<button role="tab" data-t="${i}" class="${i===tab?'on':''}" aria-selected="${i===tab}">${esc(x.n)}</button>`).join('')}</div>`:''}</div>`;
+  let h=secs(s).map(x=>`<div class="box">${shead(x.t,x.k||'sup',`<em>${x.f.length?x.f.length+(x.f.length>1?' files':' file'):'Coming soon'}</em>${x.note?`<span class="snote">${esc(x.note)}</span>`:''}`)}${x.f.length?x.f.map(f=>`<div class="row"><span>${esc(f.n)}${f.y?`<i class="yr">${f.y}</i>`:''}</span><a class="dlb" href="${f.u}" target="_blank" rel="noopener"${f.own?` data-own="1" data-name="${esc(f.n)}" download="${esc(f.n.replace(/[\\/:*?"<>|]/g,'-'))}.pdf"`:''}>${f.tg?'<svg width="16" height="16"><use href="#tg"/></svg>Open':dl+'Download'}</a></div>`).join(''):`<div class="empty"><svg width="26" height="26"><use href="#steth"/></svg>Files for this section are being added soon.</div>`}</div>`).join('');
+  if(s.video)h+=`<div class="box">${shead('Explanation Videos','dgu')}<div class="vid"><svg width="40" height="40" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>Video coming soon</span></div><a class="btn pri" href="${DGU}" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#tg"/></svg>Join Don't Give Up for more videos</a></div>`;
+  const wn=m.subs[tab].warn;if(wn)h=`<div class="warn" role="alert">⚠️ ${esc(wn)}</div>`+h;
+  $('msecs').innerHTML=h;
+}
+$('mhead').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=+b.dataset.t;renderMod(cur)}});
+
+let dlNs=null;(async()=>{try{dlNs=await window.claude?.use?.('downloads')}catch(e){}})();
+document.addEventListener('click',async e=>{const a=e.target.closest('a.dlb[data-own]');if(!a||!dlNs)return;e.preventDefault();
+ const label=a.innerHTML;a.classList.add('busy');a.lastChild.textContent='Preparing…';
+ try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;const b=await r.blob();
+  await dlNs.save({filename:a.dataset.name+'.pdf',data:b});}
+ catch(err){if(!(err&&err.code==='declined'))window.open(a.href,'_blank','noopener')}
+ finally{a.classList.remove('busy');a.innerHTML=label}});
+function route(){
+  const h=location.hash.slice(1)||'home', m=mods.find(x=>x.id===h);
+  const v=m?'mod':(['files','contact','feedback'].includes(h)?h:'home');
+  document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='view-'+v);
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='mod'?'files':v)));
+  if(m){if(cur!==m){cur=m;tab=0}renderMod(m)}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+{const cv=$('ecg'),ctx=cv.getContext('2d');let W=0,H=0,buf=[],head=0,t=0,beat=0,rr=.9,amp=1,tw=1,last=0;
+const g=(x,m,w)=>Math.exp(-((x-m)**2)/(2*w*w));
+const newBeat=()=>{rr=.7+Math.random()*.4;amp=.85+Math.random()*.2;tw=.75+Math.random()*.5};
+const val=p=>.1*g(p,.1,.025)-.08*g(p,.2,.009)+amp*g(p,.225,.011)-.36*g(p,.25,.01)+.24*tw*g(p,.44,.05)+(Math.random()-.5)*.01;
+const size=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);buf=new Array(Math.ceil(W)).fill(null);head=0};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,spd=()=>Math.max(60,W*.45);
+function step(dt){if(!buf.length)return;let n=spd()*dt;while(n-->0){t+=1/spd();if(t-beat>rr){beat=t;newBeat()}buf[head|0]=val(t-beat);head=(head+1)%buf.length}}
+function draw(){if(!buf.length)return;ctx.clearRect(0,0,W,H);const mid=H*.644,k=H*.56,gap=Math.max(14,W*.08);ctx.lineJoin='round';ctx.lineWidth=Math.max(2,W/90);ctx.strokeStyle='#1fd6ff';ctx.shadowColor='#1fd6ff';ctx.shadowBlur=10;ctx.beginPath();let pen=false;
+ for(let x=0;x<buf.length;x++){const d=(x-head+buf.length)%buf.length;if(buf[x]===null||d<gap){pen=false;continue}const y=mid-buf[x]*k;pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true}
+ ctx.stroke();const hx=(head-1+buf.length)%buf.length,hv=buf[hx];if(hv!==null){ctx.fillStyle='#eaffff';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(hx,mid-hv*k,3.5,0,7);ctx.fill()}}
+if(reduce){step(W/spd());draw()}else{const loop=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(!document.hidden&&!$('view-home').hidden){step(dt);draw()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const rain=$('rain'),cols=['#1fd6ff','#ff5fa2','#c8ff4d','#eaf7fc'];
+  for(let i=0;i<26;i++){
+    const ic=i%5===4?'heart':'steth',sz=20+Math.random()*26,el=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    el.setAttribute('width',sz);el.setAttribute('height',sz);el.innerHTML=`<use href="#${ic}"/>`;
+    el.style.cssText=`left:${Math.random()*96}vw;color:${cols[i%4]};animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.4}s;--r:${(Math.random()*540-270)|0}deg`;
+    el.addEventListener('animationend',()=>el.remove());rain.appendChild(el);
+  }
+}
+}
+</script>
+<script>
+(function(){var el=document.getElementById('say');if(!el)return;
+function upd(){var h=new Date().getHours();el.textContent=(h>=5&&h<12)?'Good morning!':(h>=12)?'Good evening!':'Hi!';}
+function fit(){el.style.setProperty('--sh','0px');el.style.transform='translateX(-50%)';var r=el.getBoundingClientRect(),sh=Math.max(0,8-r.left);if(sh){el.style.transform='translateX(calc(-50% + '+sh+'px))';el.style.setProperty('--sh',sh+'px');}}
+var t0=el.textContent;upd();fit();setInterval(function(){var o=el.textContent;upd();if(el.textContent!==o)fit();},60000);addEventListener('resize',fit);})();
+</script>
+</body>
+</html>
